@@ -1,0 +1,7 @@
+# Two projects live here: the landing page at the root (pnpm) and Blerdcon Hub in apps/blerdcon-hub (npm).
+npx -y pnpm@10 install --frozen-lockfile
+npx tsc --noEmit
+npm run lint
+npm test
+npm run build
+cd apps/blerdcon-hub && npm ci --no-audit --no-fund && npx tsc --noEmit && npm run lint && npm run build
