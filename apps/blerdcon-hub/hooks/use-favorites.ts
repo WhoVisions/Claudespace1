@@ -5,19 +5,24 @@ import { useState, useEffect, useCallback } from 'react';
 const FAVORITES_KEY = 'blerdcon-favorites';
 
 export const useFavorites = () => {
-  const [favorites, setFavorites] = useState<Set<string>>(() => {
-    if (typeof window === 'undefined') return new Set();
+  const [favorites, setFavorites] = useState<Set<string>>(new Set());
+  const [isLoaded, setIsLoaded] = useState(false);
+
+  // Load favorites from localStorage on mount
+  useEffect(() => {
     try {
       const stored = localStorage.getItem(FAVORITES_KEY);
       if (stored) {
-        return new Set(JSON.parse(stored));
+        // Read after mount on purpose, so the first paint matches what the server sent.
+        // eslint-disable-next-line react-hooks/set-state-in-effect
+        setFavorites(new Set(JSON.parse(stored)));
       }
     } catch (error) {
       console.error('Failed to load favorites:', error);
+    } finally {
+      setIsLoaded(true);
     }
-    return new Set();
-  });
-  const isLoaded = typeof window !== 'undefined';
+  }, []);
 
   // Save favorites to localStorage whenever they change
   useEffect(() => {
