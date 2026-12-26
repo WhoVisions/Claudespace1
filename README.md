@@ -289,3 +289,14 @@ This project is licensed under the MIT License.
 | Visibility | public |
 
 <!-- nougen:fleet-role:end -->
+
+## Blerdcon Hub
+
+This repository also holds the Blerdcon Hub app in `apps/blerdcon-hub`.
+
+```bash
+cd apps/blerdcon-hub
+npm install
+npm run dev
+npm run build
+```
