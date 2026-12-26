@@ -3,7 +3,6 @@
 import { useEffect, useState } from 'react';
 import {
   signInAnonymously,
-  signInWithCustomToken,
   onAuthStateChanged,
   signOut,
   type User

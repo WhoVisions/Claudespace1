@@ -7,7 +7,7 @@ import type { BaseContentItem } from '@/types';
  * Server action to fetch content from Firestore
  * In production, this would fetch from actual Firestore
  */
-export const fetchContent = async (collection: string): Promise<BaseContentItem[]> => {
+export const fetchContent = async (_collection: string): Promise<BaseContentItem[]> => {
   // Return empty array as default fallback when using local/mock data
   return [];
 };
@@ -18,8 +18,8 @@ export const fetchContent = async (collection: string): Promise<BaseContentItem[
  */
 export const updateContent = async (
   collection: string,
-  id: string,
-  data: Partial<BaseContentItem>
+  _id: string,
+  _data: Partial<BaseContentItem>
 ): Promise<{ success: boolean; error?: string }> => {
   try {
     // Revalidate the cache for this collection
@@ -40,8 +40,8 @@ export const updateContent = async (
  * Server action to increment view count
  */
 export const incrementViewCount = async (
-  collection: string,
-  id: string
+  _collection: string,
+  _id: string
 ): Promise<void> => {
   // In production, update Firestore view count
 };

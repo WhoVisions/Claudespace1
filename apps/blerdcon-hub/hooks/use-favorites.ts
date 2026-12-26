@@ -5,22 +5,19 @@ import { useState, useEffect, useCallback } from 'react';
 const FAVORITES_KEY = 'blerdcon-favorites';
 
 export const useFavorites = () => {
-  const [favorites, setFavorites] = useState<Set<string>>(new Set());
-  const [isLoaded, setIsLoaded] = useState(false);
-
-  // Load favorites from localStorage on mount
-  useEffect(() => {
+  const [favorites, setFavorites] = useState<Set<string>>(() => {
+    if (typeof window === 'undefined') return new Set();
     try {
       const stored = localStorage.getItem(FAVORITES_KEY);
       if (stored) {
-        setFavorites(new Set(JSON.parse(stored)));
+        return new Set(JSON.parse(stored));
       }
     } catch (error) {
       console.error('Failed to load favorites:', error);
-    } finally {
-      setIsLoaded(true);
     }
-  }, []);
+    return new Set();
+  });
+  const isLoaded = typeof window !== 'undefined';
 
   // Save favorites to localStorage whenever they change
   useEffect(() => {
